@@ -16,6 +16,8 @@ export default defineConfig(() => {
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
+          'archivo-tecnico.webmanifest',
+          'archivo-tecnico-icon.svg',
         ],
         manifest: {
           id: '/',
@@ -77,6 +79,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          navigateFallbackDenylist: [/^\/archivo-tecnico-docs\/.*\.pdf$/i],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {
