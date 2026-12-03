@@ -5,6 +5,7 @@ import {
   Building2,
   ChevronDown,
   ClipboardCheck,
+  ClipboardList,
   Download,
   ExternalLink,
   Eye,
@@ -109,6 +110,18 @@ const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     docHover: 'hover:border-indigo-300 hover:bg-indigo-50/60',
     ctaBg: 'bg-indigo-600 text-white group-hover:bg-indigo-700',
   },
+  'verificaciones-sanitarias': {
+    icon: ClipboardList,
+    iconBg: 'bg-teal-600 text-white shadow-teal-600/25',
+    cardOpenBorder: 'border-teal-400',
+    cardOpenRing: 'ring-2 ring-teal-100',
+    headerOpenBg: 'bg-teal-50/70',
+    badgeBg: 'bg-teal-100',
+    badgeText: 'text-teal-800',
+    branchBorder: 'border-teal-200',
+    docHover: 'hover:border-teal-300 hover:bg-teal-50/60',
+    ctaBg: 'bg-teal-600 text-white group-hover:bg-teal-700',
+  },
 };
 
 const DEFAULT_THEME = CATEGORY_THEMES['aviso-de-funcionamiento'];
@@ -175,6 +188,11 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
 
   useEffect(() => {
     if (!activeDoc) return;
+    if (activeDoc.pdfUrl.startsWith('https://drive.google.com/')) {
+      setPdfStatus('ready');
+      return;
+    }
+
     let cancelled = false;
     setPdfStatus('checking');
 
@@ -225,8 +243,8 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
 
   const handleInstallClick = async () => {
     if (isInstallable) {
-      await install();
-      return;
+      const accepted = await install();
+      if (accepted) return;
     }
     setShowInstallGuide(true);
   };
@@ -361,7 +379,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                 className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-[0.97] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer"
               >
                 <Download className="w-4 h-4 shrink-0" />
-                <span>Instalar</span>
+                <span>Instalar App</span>
               </button>
             )}
 
@@ -411,7 +429,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
           </div>
         </section>
 
-        {/* 5-Category Colorful Accordion */}
+        {/* 6-Category Colorful Accordion */}
         <section aria-label="Categorías del Archivo Técnico" className="space-y-3.5">
           {ARCHIVO_TECNICO_CATEGORIES.map((category) => {
             const isOpen = openCategoryId === category.id;
@@ -573,7 +591,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                       <span className="hidden sm:inline">Abrir</span>
                     </a>
                     <a
-                      href={activeDoc.pdfUrl}
+                      href={activeDoc.downloadUrl ?? activeDoc.pdfUrl}
                       download={activeDoc.fileName}
                       className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-xs sm:text-sm font-bold text-white"
                     >
@@ -605,6 +623,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                 <iframe
                   title={activeDoc.name}
                   src={activeDoc.pdfUrl}
+                  allow="autoplay"
                   className="w-full h-full border-0"
                 />
               )}
@@ -616,13 +635,14 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                       <FileText className="w-7 h-7" />
                     </div>
                     <h4 className="text-lg font-extrabold text-slate-900">
-                      Documento pendiente de carga
+                      Documento pendiente de enlace
                     </h4>
                     <p className="text-sm text-slate-600 leading-relaxed">
-                      Sube el archivo PDF al repositorio en la ruta:
-                    </p>
-                    <p className="font-mono text-xs bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 break-all">
-                      public{activeDoc.pdfUrl}
+                      Comparte la carpeta de Google Drive como{' '}
+                      <strong className="font-bold text-slate-900">
+                        Cualquier usuario con el vínculo
+                      </strong>{' '}
+                      para vincular este PDF directamente.
                     </p>
                   </div>
                 </div>
