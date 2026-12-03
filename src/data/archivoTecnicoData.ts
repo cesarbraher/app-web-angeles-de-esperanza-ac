@@ -3,6 +3,7 @@ export interface ArchivoDocument {
   name: string;
   fileName: string;
   pdfUrl: string;
+  downloadUrl?: string;
   referenceCode?: string;
 }
 
@@ -102,6 +103,22 @@ export const ARCHIVO_TECNICO_CATEGORIES: ArchivoCategory[] = [
         pdfUrl:
           '/archivo-tecnico-docs/registro-digital-de-cofepris/registro-digital-cofepris.pdf',
         referenceCode: 'DOC-05-A',
+      },
+    ],
+  },
+  {
+    id: 'verificaciones-sanitarias',
+    number: '06',
+    title: 'Verificaciones Sanitarias',
+    subtitle: 'Actas de inspección, dictámenes y visitas sanitarias',
+    documents: [
+      {
+        id: 'verificacion-sanitaria-acta',
+        name: 'Actas de Verificación Sanitaria',
+        fileName: 'verificaciones-sanitarias.pdf',
+        pdfUrl:
+          '/archivo-tecnico-docs/verificaciones-sanitarias/verificaciones-sanitarias.pdf',
+        referenceCode: 'DOC-06-A',
       },
     ],
   },
