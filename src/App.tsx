@@ -7,6 +7,7 @@ import { MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AndroidBottomNav } from './components/AndroidBottomNav';
 import { AndroidMoreSheet } from './components/AndroidMoreSheet';
+import { ArchivoTecnicoView } from './components/ArchivoTecnicoView';
 import { ComingSoonView } from './components/ComingSoonView';
 import { CommunityView } from './components/CommunityView';
 import { ContactView } from './components/ContactView';
@@ -24,8 +25,22 @@ import {
   SHARED_BANNER_IMAGE,
   type PageRoute,
 } from './data/aeacData';
+import { ARCHIVO_TECNICO_PATH } from './data/archivoTecnicoData';
 
 const VALID_ROUTES = new Set<PageRoute>(Object.keys(PAGE_METADATA) as PageRoute[]);
+
+function checkIsArchivoTecnicoLocation(): boolean {
+  try {
+    const cleanPath = window.location.pathname.replace(/\/+$/, '');
+    if (cleanPath === ARCHIVO_TECNICO_PATH) {
+      return true;
+    }
+    const param = new URLSearchParams(window.location.search).get('seccion');
+    return param === 'archivo-tecnico-2007';
+  } catch {
+    return false;
+  }
+}
 
 function getInitialRoute(): PageRoute {
   try {
@@ -60,17 +75,42 @@ function upsertCanonicalLink(href: string) {
 }
 
 export default function App() {
+  const [isArchivoTecnico, setIsArchivoTecnico] = useState<boolean>(checkIsArchivoTecnicoLocation);
   const [activeRoute, setActiveRoute] = useState<PageRoute>(getInitialRoute);
   const [routeHistory, setRouteHistory] = useState<PageRoute[]>([]);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   useEffect(() => {
+    const manifestLink = document.head.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    const iconLink = document.head.querySelector<HTMLLinkElement>('link[rel="icon"]');
+
+    if (isArchivoTecnico) {
+      document.title = 'Archivo Técnico | Ángeles de Esperanza, A.C.';
+      upsertMetaTag('name', 'robots', 'noindex, nofollow');
+      upsertMetaTag('name', 'theme-color', '#0F172A');
+      upsertMetaTag(
+        'name',
+        'description',
+        'Sistema interno de consulta rápida de documentación legal, sanitaria y fiscal.',
+      );
+      if (manifestLink) {
+        manifestLink.setAttribute('href', '/archivo-tecnico.webmanifest');
+      }
+      if (iconLink) {
+        iconLink.setAttribute('type', 'image/svg+xml');
+        iconLink.setAttribute('href', '/archivo-tecnico-icon.svg');
+      }
+      return;
+    }
+
     const meta = PAGE_METADATA[activeRoute];
     const origin = window.location.origin;
     const bannerUrl = `${origin}${SHARED_BANNER_IMAGE}`;
     const currentUrl = `${origin}${window.location.pathname}${window.location.search}`;
 
     document.title = meta.title;
+    upsertMetaTag('name', 'robots', 'index, follow');
+    upsertMetaTag('name', 'theme-color', '#FAF9F6');
     upsertMetaTag('name', 'description', meta.description);
     upsertMetaTag('property', 'og:title', meta.title);
     upsertMetaTag('property', 'og:description', meta.description);
@@ -83,10 +123,18 @@ export default function App() {
     upsertMetaTag('name', 'twitter:image', bannerUrl);
     upsertMetaTag('name', 'twitter:image:alt', meta.bannerAlt);
     upsertCanonicalLink(currentUrl);
-  }, [activeRoute]);
+    if (manifestLink) {
+      manifestLink.setAttribute('href', '/manifest.webmanifest');
+    }
+    if (iconLink) {
+      iconLink.setAttribute('type', 'image/png');
+      iconLink.setAttribute('href', '/pwa-192x192.png');
+    }
+  }, [activeRoute, isArchivoTecnico]);
 
   useEffect(() => {
     const handlePopState = () => {
+      setIsArchivoTecnico(checkIsArchivoTecnicoLocation());
       setActiveRoute(getInitialRoute());
     };
     window.addEventListener('popstate', handlePopState);
@@ -96,6 +144,7 @@ export default function App() {
   const syncBrowserUrl = (route: PageRoute) => {
     try {
       const url = new URL(window.location.href);
+      url.pathname = '/';
       if (route === 'inicio') {
         url.searchParams.delete('seccion');
       } else {
@@ -108,7 +157,8 @@ export default function App() {
   };
 
   const handleNavigate = (route: PageRoute) => {
-    if (route === activeRoute) {
+    setIsArchivoTecnico(false);
+    if (route === activeRoute && !isArchivoTecnico) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -125,6 +175,15 @@ export default function App() {
     syncBrowserUrl(previous);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (isArchivoTecnico) {
+    return (
+      <>
+        <ArchivoTecnicoView onExitToSite={() => handleNavigate('inicio')} />
+        <OfflineIndicator />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
