@@ -1,13 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#0F172A"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#1E293B" stroke-width="4"/>
-  <path d="M256 78L406 136V250C406 346.5 341.8 424.2 256 446C170.2 424.2 106 346.5 106 250V136L256 78Z" fill="#1E293B" stroke="#38BDF8" stroke-width="10" stroke-linejoin="round"/>
-  <rect x="178" y="168" width="156" height="192" rx="18" fill="#F8FAFC"/>
-  <path d="M286 168V214H334" fill="#CBD5E1"/>
-  <path d="M286 168L334 214" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
-  <rect x="206" y="236" width="100" height="14" rx="7" fill="#1D4ED8"/>
-  <rect x="206" y="268" width="100" height="12" rx="6" fill="#64748B"/>
-  <rect x="206" y="296" width="76" height="12" rx="6" fill="#94A3B8"/>
-  <circle cx="354" cy="144" r="36" fill="#DC2626" stroke="#0F172A" stroke-width="8"/>
-  <path d="M339 144L349 154L370 133" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="angelBg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="wingWhite" x1="256" y1="120" x2="256" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="haloGlow" x1="184" y1="90" x2="328" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Base -->
+  <rect width="512" height="512" rx="112" fill="url(#angelBg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- Subtle Radial Aura -->
+  <circle cx="256" cy="240" r="168" fill="#60A5FA" fill-opacity="0.14"/>
+
+  <!-- Halo -->
+  <ellipse cx="256" cy="108" rx="68" ry="18" stroke="url(#haloGlow)" stroke-width="12" fill="none"/>
+
+  <!-- Left Angel Wing -->
+  <path d="M236 258C204 202 140 144 82 144C96 184 114 208 142 222C112 226 96 236 96 258C124 270 154 272 180 268C144 282 126 296 128 318C156 322 188 314 214 300C194 320 186 338 192 356C216 350 234 332 246 308L236 258Z" fill="url(#wingWhite)"/>
+
+  <!-- Right Angel Wing -->
+  <path d="M276 258C308 202 372 144 430 144C416 184 398 208 370 222C400 226 416 236 416 258C388 270 358 272 332 268C368 282 386 296 384 318C356 322 324 314 298 300C318 320 326 338 320 356C296 350 278 332 266 308L276 258Z" fill="url(#wingWhite)"/>
+
+  <!-- Angel Head -->
+  <circle cx="256" cy="176" r="32" fill="#FFFFFF"/>
+
+  <!-- Angel Silhouette / Robe -->
+  <path d="M256 220C224 220 206 248 206 292C206 346 226 392 256 420C286 392 306 346 306 292C306 248 288 220 256 220Z" fill="#FFFFFF"/>
+  <path d="M256 238C236 238 224 258 224 292C224 334 238 370 256 394C274 370 288 334 288 292C288 258 276 238 256 238Z" fill="#EFF6FF"/>
 </svg>
