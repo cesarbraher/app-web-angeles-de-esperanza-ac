@@ -1,5 +1,5 @@
 {
-  "id": "/archivo-tecnico-2007",
+  "id": "/archivo-tecnico-2027",
   "name": "Archivo Técnico — Ángeles de Esperanza, A.C.",
   "short_name": "Archivo Técnico",
   "description": "Sistema interno de consulta rápida de documentación legal, sanitaria y fiscal para inspección.",
@@ -7,8 +7,8 @@
   "background_color": "#F8FAFC",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "start_url": "/archivo-tecnico-2007",
-  "scope": "/archivo-tecnico-2007",
+  "start_url": "/archivo-tecnico-2027",
+  "scope": "/archivo-tecnico-2027",
   "lang": "es-MX",
   "categories": ["business", "productivity", "medical"],
   "icons": [
