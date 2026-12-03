@@ -149,7 +149,7 @@ function ArchivoLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
             ARCHIVO TÉCNICO
           </span>
           <span className="inline-flex items-center rounded-md bg-blue-700 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
-            2007
+            2027
           </span>
         </div>
         <p className="text-xs text-slate-500 leading-snug mt-0.5">
@@ -351,7 +351,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
         </div>
 
         <p className="text-center font-mono text-xs text-slate-400 pt-5">
-          Ángeles de Esperanza, A.C. · /archivo-tecnico-2007
+          Ángeles de Esperanza, A.C. · /archivo-tecnico-2027
         </p>
 
         {showInstallGuide && (
@@ -500,42 +500,48 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                     id={`cat-panel-${category.id}`}
                     className="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 bg-white"
                   >
-                    <ul className={`pl-3.5 sm:pl-5 border-l-2 ${theme.branchBorder} space-y-2.5 mt-2`}>
-                      {category.documents.map((doc) => (
-                        <li key={doc.id} className="relative">
-                          <span
-                            aria-hidden="true"
-                            className={`absolute -left-3.5 sm:-left-5 top-1/2 w-2.5 sm:w-4 h-0.5 ${theme.branchBorder} bg-current opacity-40`}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setActiveDoc(doc)}
-                            className={`w-full min-h-[64px] rounded-2xl border border-slate-200 bg-slate-50/70 ${theme.docHover} px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left transition-all active:scale-[0.985] cursor-pointer group`}
-                          >
-                            <div className="flex items-start sm:items-center gap-3 min-w-0">
-                              <div className="w-10 h-10 rounded-xl bg-red-100 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                                <FileText className="w-5 h-5" />
-                              </div>
-                              <div className="min-w-0 space-y-0.5">
-                                <p className="text-base font-bold text-slate-900 leading-snug">
-                                  {doc.name}
-                                </p>
-                                <p className="font-mono text-xs text-slate-500 break-all">
-                                  {doc.fileName}
-                                </p>
-                              </div>
-                            </div>
-
+                    {category.documents.length === 0 ? (
+                      <div className="mt-2 rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-4 text-center text-sm text-slate-500">
+                        Próximamente: aún no hay archivos PDF cargados en esta categoría.
+                      </div>
+                    ) : (
+                      <ul className={`pl-3.5 sm:pl-5 border-l-2 ${theme.branchBorder} space-y-2.5 mt-2`}>
+                        {category.documents.map((doc) => (
+                          <li key={doc.id} className="relative">
                             <span
-                              className={`inline-flex items-center justify-center gap-1.5 self-end sm:self-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0 ${theme.ctaBg}`}
+                              aria-hidden="true"
+                              className={`absolute -left-3.5 sm:-left-5 top-1/2 w-2.5 sm:w-4 h-0.5 ${theme.branchBorder} bg-current opacity-40`}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setActiveDoc(doc)}
+                              className={`w-full min-h-[64px] rounded-2xl border border-slate-200 bg-slate-50/70 ${theme.docHover} px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left transition-all active:scale-[0.985] cursor-pointer group`}
                             >
-                              <Eye className="w-4 h-4" />
-                              <span>Ver PDF</span>
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                              <div className="flex items-start sm:items-center gap-3 min-w-0">
+                                <div className="w-10 h-10 rounded-xl bg-red-100 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                                  <FileText className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0 space-y-0.5">
+                                  <p className="text-base font-bold text-slate-900 leading-snug">
+                                    {doc.name}
+                                  </p>
+                                  <p className="font-mono text-xs text-slate-500 break-all">
+                                    {doc.fileName}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <span
+                                className={`inline-flex items-center justify-center gap-1.5 self-end sm:self-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0 ${theme.ctaBg}`}
+                              >
+                                <Eye className="w-4 h-4" />
+                                <span>Ver PDF</span>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
               </div>
@@ -553,7 +559,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
           <ArrowLeft className="w-4 h-4" />
           <span>Ir al sitio principal</span>
         </button>
-        <span className="font-mono text-xs text-slate-400">Uso interno · AEAC 2007</span>
+        <span className="font-mono text-xs text-slate-400">Uso interno · AEAC 2027</span>
       </footer>
 
       {/* Inline PDF Viewer Modal */}
@@ -582,7 +588,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                 {pdfStatus === 'ready' && (
                   <>
                     <a
-                      href={activeDoc.pdfUrl}
+                      href={activeDoc.viewUrl ?? activeDoc.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700"
@@ -638,11 +644,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                       Documento pendiente de enlace
                     </h4>
                     <p className="text-sm text-slate-600 leading-relaxed">
-                      Comparte la carpeta de Google Drive como{' '}
-                      <strong className="font-bold text-slate-900">
-                        Cualquier usuario con el vínculo
-                      </strong>{' '}
-                      para vincular este PDF directamente.
+                      Comparte el archivo en Google Drive para vincular este PDF directamente.
                     </p>
                   </div>
                 </div>
@@ -722,7 +724,7 @@ function InstallGuideModal({ isIOS, onClose }: { isIOS: boolean; onClose: () => 
             <li className="flex items-start gap-2.5">
               <span className="font-mono text-xs font-bold text-blue-700 mt-1">01.</span>
               <span>
-                Abre <strong className="font-bold text-slate-900">/archivo-tecnico-2007</strong> en{' '}
+                Abre <strong className="font-bold text-slate-900">/archivo-tecnico-2027</strong> en{' '}
                 <strong className="font-bold text-slate-900">Google Chrome</strong>.
               </span>
             </li>
