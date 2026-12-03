@@ -49,9 +49,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      if (window.location.pathname.replace(/\/+$/, '') === '/archivo-tecnico-2007') {
+        document.title = 'Archivo Técnico | Ángeles de Esperanza, A.C.';
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', '#0F172A');
+        var appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        if (appleTitle) appleTitle.setAttribute('content', 'Archivo Técnico');
+        var iconLink = document.querySelector('link[rel="icon"]');
+        if (iconLink) {
+          iconLink.setAttribute('type', 'image/svg+xml');
+          iconLink.setAttribute('href', '/archivo-tecnico-icon.svg');
+        }
+        window.addEventListener('DOMContentLoaded', function () {
+          var manifestLink = document.querySelector('link[rel="manifest"]');
+          if (manifestLink) {
+            manifestLink.setAttribute('href', '/archivo-tecnico.webmanifest');
+          }
+        });
+      }
+    </script>
 
     <script type="application/ld+json">
       {
