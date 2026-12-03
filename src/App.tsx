@@ -36,7 +36,7 @@ function checkIsArchivoTecnicoLocation(): boolean {
       return true;
     }
     const param = new URLSearchParams(window.location.search).get('seccion');
-    return param === 'archivo-tecnico-2007';
+    return param === 'archivo-tecnico-2027';
   } catch {
     return false;
   }
