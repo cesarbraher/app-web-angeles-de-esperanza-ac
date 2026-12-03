@@ -1,20 +1,26 @@
 import {
   AlertCircle,
   ArrowLeft,
+  BadgeCheck,
+  Building2,
   ChevronDown,
+  ClipboardCheck,
   Download,
   ExternalLink,
   Eye,
   EyeOff,
-  FileCheck2,
   FileText,
-  FolderLock,
+  FolderOpen,
+  Landmark,
   Lock,
   LogOut,
   Share,
   ShieldCheck,
   Smartphone,
+  Sparkles,
+  Stethoscope,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import {
@@ -29,14 +35,92 @@ interface ArchivoTecnicoViewProps {
   onExitToSite: () => void;
 }
 
+interface CategoryTheme {
+  icon: LucideIcon;
+  iconBg: string;
+  cardOpenBorder: string;
+  cardOpenRing: string;
+  headerOpenBg: string;
+  badgeBg: string;
+  badgeText: string;
+  branchBorder: string;
+  docHover: string;
+  ctaBg: string;
+}
+
+const CATEGORY_THEMES: Record<string, CategoryTheme> = {
+  'aviso-de-funcionamiento': {
+    icon: ClipboardCheck,
+    iconBg: 'bg-sky-600 text-white shadow-sky-600/25',
+    cardOpenBorder: 'border-sky-400',
+    cardOpenRing: 'ring-2 ring-sky-100',
+    headerOpenBg: 'bg-sky-50/70',
+    badgeBg: 'bg-sky-100',
+    badgeText: 'text-sky-800',
+    branchBorder: 'border-sky-200',
+    docHover: 'hover:border-sky-300 hover:bg-sky-50/60',
+    ctaBg: 'bg-sky-600 text-white group-hover:bg-sky-700',
+  },
+  'permiso-de-uso-de-suelo': {
+    icon: Building2,
+    iconBg: 'bg-emerald-600 text-white shadow-emerald-600/25',
+    cardOpenBorder: 'border-emerald-400',
+    cardOpenRing: 'ring-2 ring-emerald-100',
+    headerOpenBg: 'bg-emerald-50/70',
+    badgeBg: 'bg-emerald-100',
+    badgeText: 'text-emerald-800',
+    branchBorder: 'border-emerald-200',
+    docHover: 'hover:border-emerald-300 hover:bg-emerald-50/60',
+    ctaBg: 'bg-emerald-600 text-white group-hover:bg-emerald-700',
+  },
+  'medico-sanitario-responsable': {
+    icon: Stethoscope,
+    iconBg: 'bg-rose-600 text-white shadow-rose-600/25',
+    cardOpenBorder: 'border-rose-400',
+    cardOpenRing: 'ring-2 ring-rose-100',
+    headerOpenBg: 'bg-rose-50/70',
+    badgeBg: 'bg-rose-100',
+    badgeText: 'text-rose-800',
+    branchBorder: 'border-rose-200',
+    docHover: 'hover:border-rose-300 hover:bg-rose-50/60',
+    ctaBg: 'bg-rose-600 text-white group-hover:bg-rose-700',
+  },
+  'constancia-de-situacion-fiscal': {
+    icon: Landmark,
+    iconBg: 'bg-amber-500 text-white shadow-amber-500/25',
+    cardOpenBorder: 'border-amber-400',
+    cardOpenRing: 'ring-2 ring-amber-100',
+    headerOpenBg: 'bg-amber-50/70',
+    badgeBg: 'bg-amber-100',
+    badgeText: 'text-amber-900',
+    branchBorder: 'border-amber-200',
+    docHover: 'hover:border-amber-300 hover:bg-amber-50/60',
+    ctaBg: 'bg-amber-600 text-white group-hover:bg-amber-700',
+  },
+  'registro-digital-de-cofepris': {
+    icon: BadgeCheck,
+    iconBg: 'bg-indigo-600 text-white shadow-indigo-600/25',
+    cardOpenBorder: 'border-indigo-400',
+    cardOpenRing: 'ring-2 ring-indigo-100',
+    headerOpenBg: 'bg-indigo-50/70',
+    badgeBg: 'bg-indigo-100',
+    badgeText: 'text-indigo-800',
+    branchBorder: 'border-indigo-200',
+    docHover: 'hover:border-indigo-300 hover:bg-indigo-50/60',
+    ctaBg: 'bg-indigo-600 text-white group-hover:bg-indigo-700',
+  },
+};
+
+const DEFAULT_THEME = CATEGORY_THEMES['aviso-de-funcionamiento'];
+
 function ArchivoLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
-  const boxClass = size === 'lg' ? 'w-14 h-14 rounded-2xl p-1.5' : 'w-10 h-10 rounded-xl p-1';
-  const titleClass = size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-base sm:text-lg';
+  const boxClass = size === 'lg' ? 'w-16 h-16 rounded-2xl p-2' : 'w-11 h-11 rounded-xl p-1.5';
+  const titleClass = size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl';
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 min-w-0">
       <div
-        className={`${boxClass} bg-white border border-slate-200 shadow-xs flex items-center justify-center shrink-0`}
+        className={`${boxClass} bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0`}
       >
         <img
           src="/assets/aistudio/LOGOTIPO_TRANSPARENTE_13f56971.png"
@@ -45,18 +129,18 @@ function ArchivoLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
         />
       </div>
       <div className="min-w-0">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span
-            className={`font-archivo font-extrabold tracking-tight text-slate-900 leading-none ${titleClass}`}
+            className={`font-archivo font-extrabold tracking-tight text-slate-900 leading-tight ${titleClass}`}
           >
             ARCHIVO TÉCNICO
           </span>
-          <span className="hidden sm:inline-flex items-center rounded-md bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-sky-300">
+          <span className="inline-flex items-center rounded-md bg-blue-700 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
             2007
           </span>
         </div>
-        <p className="font-mono text-[11px] text-slate-500 truncate mt-1">
-          Ángeles de Esperanza, A.C. · Carpeta Normativa
+        <p className="text-xs text-slate-500 leading-snug mt-0.5">
+          Ángeles de Esperanza, A.C.
         </p>
       </div>
     </div>
@@ -83,6 +167,11 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
 
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showInstallGuide, setShowInstallGuide] = useState(false);
+
+  const totalDocuments = ARCHIVO_TECNICO_CATEGORIES.reduce(
+    (acc, cat) => acc + cat.documents.length,
+    0,
+  );
 
   useEffect(() => {
     if (!activeDoc) return;
@@ -148,37 +237,35 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
 
   if (!isUnlocked) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col justify-between p-4 sm:p-6 font-archivo">
+      <div className="min-h-screen bg-gradient-to-b from-sky-50 via-slate-50 to-indigo-50 flex flex-col justify-between p-4 sm:p-6 font-archivo pb-safe">
         <div className="max-w-md w-full mx-auto my-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-            <div className="flex items-start justify-between gap-3">
-              <ArchivoLogo size="lg" />
-            </div>
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-200/60 p-6 sm:p-8 space-y-6">
+            <ArchivoLogo size="lg" />
 
-            <div className="rounded-xl bg-slate-900 text-white p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 text-sky-400">
-                <FolderLock className="w-5 h-5" />
+            <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-blue-900 text-white p-4 flex items-center gap-3.5 shadow-sm">
+              <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0 text-sky-300">
+                <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                  Acceso Restringido
+                <p className="text-xs font-bold uppercase tracking-wider text-sky-300">
+                  Carpeta de Inspección
                 </p>
-                <p className="text-xs text-slate-300 leading-snug mt-0.5">
-                  Sistema interno para consulta rápida en inspecciones.
+                <p className="text-sm text-slate-100 leading-snug mt-0.5">
+                  Acceso rápido a documentos oficiales en PDF.
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleUnlock} className="space-y-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <label
                   htmlFor="archivo-password"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  className="block text-sm font-bold text-slate-800"
                 >
                   Contraseña de acceso
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="archivo-password"
                     type={showPassword ? 'text' : 'password'}
@@ -190,15 +277,15 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                     placeholder="Ingresa la contraseña"
                     autoComplete="current-password"
                     autoFocus
-                    className="w-full min-h-[48px] pl-10 pr-12 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900"
+                    className="w-full min-h-[52px] pl-11 pr-12 rounded-2xl border-2 border-slate-200 bg-slate-50/50 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200/70 cursor-pointer"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
               </div>
@@ -206,38 +293,38 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
               {authError && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700"
+                  className="flex items-center gap-2.5 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-medium text-red-700"
                 >
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <AlertCircle className="w-5 h-5 shrink-0" />
                   <span>{authError}</span>
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full min-h-[48px] rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold transition-all cursor-pointer"
+                className="w-full min-h-[52px] rounded-2xl bg-blue-700 hover:bg-blue-800 active:scale-[0.98] text-white text-base font-bold shadow-md shadow-blue-700/20 transition-all cursor-pointer"
               >
-                Ingresar a Archivo Técnico
+                Entrar al Archivo Técnico
               </button>
             </form>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={onExitToSite}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Volver al sitio público</span>
+                <ArrowLeft className="w-4 h-4" />
+                <span>Sitio público</span>
               </button>
 
               {!isInstalled && (
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sm font-bold text-blue-700 hover:bg-sky-100 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-4 h-4" />
                   <span>Instalar App</span>
                 </button>
               )}
@@ -245,7 +332,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
           </div>
         </div>
 
-        <p className="text-center font-mono text-[11px] text-slate-400 pt-4">
+        <p className="text-center font-mono text-xs text-slate-400 pt-5">
           Ángeles de Esperanza, A.C. · /archivo-tecnico-2007
         </p>
 
@@ -260,9 +347,9 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-archivo flex flex-col">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-sky-50/40 to-slate-100 text-slate-900 font-archivo flex flex-col pb-safe">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <ArchivoLogo />
 
@@ -271,11 +358,10 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-[0.97] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">Instalar App</span>
-                <span className="sm:hidden">App</span>
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Instalar</span>
               </button>
             )}
 
@@ -284,9 +370,9 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
               onClick={handleLock}
               title="Bloquear sesión"
               aria-label="Bloquear sesión"
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:scale-[0.97] text-slate-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <LogOut className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Bloquear</span>
             </button>
           </div>
@@ -294,29 +380,51 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8 space-y-5">
-        <div className="flex items-center justify-between gap-3 px-1">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Documentación oficial para inspección</span>
-          </div>
-          <span className="font-mono text-[11px] text-slate-400">
-            {ARCHIVO_TECNICO_CATEGORIES.length} categorías
-          </span>
-        </div>
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-8 space-y-5">
+        {/* Friendly Visual Banner */}
+        <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white p-5 sm:p-6 shadow-md">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-200">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Consulta rápida de inspección</span>
+              </div>
+              <h1 className="font-archivo text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                Documentos Oficiales
+              </h1>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                Toca una categoría para desplegar y abrir sus archivos PDF aquí mismo.
+              </p>
+            </div>
 
-        {/* 5-Category Accordion */}
-        <section aria-label="Categorías del Archivo Técnico" className="space-y-3">
+            <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 bg-white/10 rounded-2xl px-4 py-3 shrink-0">
+              <div className="flex items-center gap-2 text-sky-200">
+                <FolderOpen className="w-5 h-5" />
+                <span className="text-sm font-bold text-white">
+                  {ARCHIVO_TECNICO_CATEGORIES.length} Categorías
+                </span>
+              </div>
+              <span className="font-mono text-xs text-sky-200">
+                {totalDocuments} PDFs listos
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* 5-Category Colorful Accordion */}
+        <section aria-label="Categorías del Archivo Técnico" className="space-y-3.5">
           {ARCHIVO_TECNICO_CATEGORIES.map((category) => {
             const isOpen = openCategoryId === category.id;
+            const theme = CATEGORY_THEMES[category.id] ?? DEFAULT_THEME;
+            const IconComponent = theme.icon;
 
             return (
               <div
                 key={category.id}
-                className={`rounded-2xl border bg-white transition-shadow ${
+                className={`rounded-3xl border-2 bg-white overflow-hidden transition-all ${
                   isOpen
-                    ? 'border-slate-900 shadow-sm'
-                    : 'border-slate-200 hover:border-slate-300'
+                    ? `${theme.cardOpenBorder} ${theme.cardOpenRing} shadow-md`
+                    : 'border-slate-200/90 hover:border-slate-300 shadow-xs'
                 }`}
               >
                 <button
@@ -324,34 +432,46 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                   aria-expanded={isOpen}
                   aria-controls={`cat-panel-${category.id}`}
                   onClick={() => toggleCategory(category.id)}
-                  className="w-full min-h-[68px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  className={`w-full min-h-[80px] px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer active:scale-[0.99] ${
+                    isOpen ? theme.headerOpenBg : 'bg-white hover:bg-slate-50/80'
+                  }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      className={`w-9 h-9 rounded-xl font-mono text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
-                        isOpen
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <div
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-md flex items-center justify-center shrink-0 ${theme.iconBg}`}
                     >
-                      {category.number}
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" />
+                    </div>
+
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${theme.badgeBg} ${theme.badgeText}`}
+                        >
+                          {category.number}
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-slate-500">
+                          {category.documents.length}{' '}
+                          {category.documents.length === 1 ? 'documento' : 'documentos'}
+                        </span>
+                      </div>
+                      <h2 className="font-archivo text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
                         {category.title}
                       </h2>
-                      <p className="text-xs text-slate-500 truncate">{category.subtitle}</p>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-snug">
+                        {category.subtitle}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="hidden sm:inline-flex items-center rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-600">
-                      {category.documents.length}{' '}
-                      {category.documents.length === 1 ? 'PDF' : 'PDFs'}
-                    </span>
+                  <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen ? 'bg-white text-slate-900 shadow-xs' : 'bg-slate-100 text-slate-500'
+                    }`}
+                  >
                     <ChevronDown
-                      className={`w-5 h-5 text-slate-500 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-slate-900' : ''
+                      className={`w-5 h-5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </div>
@@ -360,36 +480,38 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                 {isOpen && (
                   <div
                     id={`cat-panel-${category.id}`}
-                    className="px-4 sm:px-5 pb-4 pt-1 border-t border-slate-100"
+                    className="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 bg-white"
                   >
-                    <ul className="pl-4 sm:pl-5 border-l-2 border-slate-200 space-y-2 mt-2">
+                    <ul className={`pl-3.5 sm:pl-5 border-l-2 ${theme.branchBorder} space-y-2.5 mt-2`}>
                       {category.documents.map((doc) => (
                         <li key={doc.id} className="relative">
                           <span
                             aria-hidden="true"
-                            className="absolute -left-4 sm:-left-5 top-1/2 w-3 sm:w-4 h-px bg-slate-300"
+                            className={`absolute -left-3.5 sm:-left-5 top-1/2 w-2.5 sm:w-4 h-0.5 ${theme.branchBorder} bg-current opacity-40`}
                           />
                           <button
                             type="button"
                             onClick={() => setActiveDoc(doc)}
-                            className="w-full min-h-[52px] rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-blue-300 px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group"
+                            className={`w-full min-h-[64px] rounded-2xl border border-slate-200 bg-slate-50/70 ${theme.docHover} px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left transition-all active:scale-[0.985] cursor-pointer group`}
                           >
-                            <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-100 text-red-600 flex items-center justify-center shrink-0">
-                                <FileText className="w-4 h-4" />
+                            <div className="flex items-start sm:items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-xl bg-red-100 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                                <FileText className="w-5 h-5" />
                               </div>
-                              <div className="min-w-0">
-                                <p className="text-sm font-semibold text-slate-900 group-hover:text-blue-800 truncate">
+                              <div className="min-w-0 space-y-0.5">
+                                <p className="text-base font-bold text-slate-900 leading-snug">
                                   {doc.name}
                                 </p>
-                                <p className="font-mono text-[11px] text-slate-500 truncate">
+                                <p className="font-mono text-xs text-slate-500 break-all">
                                   {doc.fileName}
                                 </p>
                               </div>
                             </div>
 
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 group-hover:border-blue-300 px-2.5 py-1 text-xs font-semibold text-slate-700 group-hover:text-blue-700 shrink-0">
-                              <FileCheck2 className="w-3.5 h-3.5" />
+                            <span
+                              className={`inline-flex items-center justify-center gap-1.5 self-end sm:self-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0 ${theme.ctaBg}`}
+                            >
+                              <Eye className="w-4 h-4" />
                               <span>Ver PDF</span>
                             </span>
                           </button>
@@ -404,16 +526,16 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
         </section>
       </main>
 
-      <footer className="max-w-3xl w-full mx-auto px-4 py-5 flex items-center justify-between text-xs text-slate-400">
+      <footer className="max-w-3xl w-full mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
         <button
           type="button"
           onClick={onExitToSite}
-          className="inline-flex items-center gap-1.5 hover:text-slate-700 cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[40px] font-semibold hover:text-slate-900 cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Sitio principal</span>
+          <ArrowLeft className="w-4 h-4" />
+          <span>Ir al sitio principal</span>
         </button>
-        <span className="font-mono">Uso interno · AEAC</span>
+        <span className="font-mono text-xs text-slate-400">Uso interno · AEAC 2007</span>
       </footer>
 
       {/* Inline PDF Viewer Modal */}
@@ -422,18 +544,18 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="pdf-viewer-title"
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex flex-col p-2 sm:p-4"
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex flex-col p-0 sm:p-4"
         >
-          <div className="max-w-5xl w-full mx-auto flex-1 bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+          <div className="max-w-5xl w-full mx-auto flex-1 bg-white sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+            <div className="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
               <div className="min-w-0">
                 <h3
                   id="pdf-viewer-title"
-                  className="text-sm sm:text-base font-bold text-slate-900 truncate"
+                  className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"
                 >
                   {activeDoc.name}
                 </h3>
-                <p className="font-mono text-[11px] text-slate-500 truncate">
+                <p className="font-mono text-xs text-slate-500 break-all">
                   {activeDoc.fileName}
                 </p>
               </div>
@@ -445,17 +567,17 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                       href={activeDoc.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Nueva pestaña</span>
+                      <ExternalLink className="w-4 h-4" />
+                      <span className="hidden sm:inline">Abrir</span>
                     </a>
                     <a
                       href={activeDoc.pdfUrl}
                       download={activeDoc.fileName}
-                      className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-xs sm:text-sm font-bold text-white"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-4 h-4" />
                       <span className="hidden sm:inline">Descargar</span>
                     </a>
                   </>
@@ -465,7 +587,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
                   type="button"
                   onClick={() => setActiveDoc(null)}
                   aria-label="Cerrar visor"
-                  className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900 cursor-pointer"
+                  className="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 text-slate-700 hover:bg-slate-300 hover:text-slate-950 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -474,7 +596,7 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
 
             <div className="flex-1 bg-slate-100 relative">
               {pdfStatus === 'checking' && (
-                <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-500">
+                <div className="absolute inset-0 flex items-center justify-center text-base font-medium text-slate-500">
                   Cargando documento...
                 </div>
               )}
@@ -488,18 +610,18 @@ export function ArchivoTecnicoView({ onExitToSite }: ArchivoTecnicoViewProps) {
               )}
 
               {pdfStatus === 'missing' && (
-                <div className="h-full flex items-center justify-center p-6">
-                  <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 shadow-xs">
-                    <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
-                      <FileText className="w-6 h-6" />
+                <div className="h-full flex items-center justify-center p-5">
+                  <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 text-center space-y-4 shadow-sm">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
+                      <FileText className="w-7 h-7" />
                     </div>
-                    <h4 className="text-base font-bold text-slate-900">
+                    <h4 className="text-lg font-extrabold text-slate-900">
                       Documento pendiente de carga
                     </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-sm text-slate-600 leading-relaxed">
                       Sube el archivo PDF al repositorio en la ruta:
                     </p>
-                    <p className="font-mono text-[11px] bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 break-all">
+                    <p className="font-mono text-xs bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-800 break-all">
                       public{activeDoc.pdfUrl}
                     </p>
                   </div>
@@ -526,23 +648,25 @@ function InstallGuideModal({ isIOS, onClose }: { isIOS: boolean; onClose: () => 
       role="dialog"
       aria-modal="true"
       aria-labelledby="at-install-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4 font-archivo"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4 font-archivo"
     >
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white p-6 pb-8 sm:pb-6 shadow-xl border border-slate-200 space-y-5">
-        <div className="w-10 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden" />
+      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-6 pb-8 sm:pb-6 shadow-2xl border border-slate-200 space-y-5">
+        <div className="w-12 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden" />
 
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
               src="/archivo-tecnico-icon.svg"
               alt="Ícono Archivo Técnico"
-              className="w-12 h-12 rounded-xl border border-slate-200 shrink-0"
+              className="w-14 h-14 rounded-2xl border border-slate-200 shrink-0 shadow-xs"
             />
             <div>
-              <h3 id="at-install-title" className="text-lg font-bold text-slate-900">
+              <h3 id="at-install-title" className="text-xl font-extrabold text-slate-900 leading-tight">
                 {isIOS ? 'Instalar en iPhone / iPad' : 'Instalar Archivo Técnico'}
               </h3>
-              <p className="text-xs text-slate-500">Acceso directo en pantalla de inicio</p>
+              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Acceso directo en pantalla de inicio
+              </p>
             </div>
           </div>
 
@@ -550,43 +674,43 @@ function InstallGuideModal({ isIOS, onClose }: { isIOS: boolean; onClose: () => 
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {isIOS ? (
-          <ol className="space-y-3 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <ol className="space-y-3.5 text-sm sm:text-base text-slate-700 bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
             <li className="flex items-start gap-2.5">
-              <span className="font-mono text-xs font-semibold text-blue-700 mt-0.5">01.</span>
+              <span className="font-mono text-xs font-bold text-blue-700 mt-1">01.</span>
               <span>
-                Toca <strong className="font-semibold text-slate-900">Compartir</strong>{' '}
-                <Share className="inline w-3.5 h-3.5 text-blue-700" /> en Safari.
+                Toca <strong className="font-bold text-slate-900">Compartir</strong>{' '}
+                <Share className="inline w-4 h-4 text-blue-700" /> en la barra de Safari.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="font-mono text-xs font-semibold text-blue-700 mt-0.5">02.</span>
+              <span className="font-mono text-xs font-bold text-blue-700 mt-1">02.</span>
               <span>
                 Selecciona{' '}
-                <strong className="font-semibold text-slate-900">Agregar a pantalla de inicio</strong>.
+                <strong className="font-bold text-slate-900">Agregar a pantalla de inicio</strong>.
               </span>
             </li>
           </ol>
         ) : (
-          <ol className="space-y-3 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <ol className="space-y-3.5 text-sm sm:text-base text-slate-700 bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
             <li className="flex items-start gap-2.5">
-              <span className="font-mono text-xs font-semibold text-blue-700 mt-0.5">01.</span>
+              <span className="font-mono text-xs font-bold text-blue-700 mt-1">01.</span>
               <span>
-                Abre <strong className="font-semibold text-slate-900">/archivo-tecnico-2007</strong> en{' '}
-                <strong className="font-semibold text-slate-900">Google Chrome</strong>.
+                Abre <strong className="font-bold text-slate-900">/archivo-tecnico-2007</strong> en{' '}
+                <strong className="font-bold text-slate-900">Google Chrome</strong>.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="font-mono text-xs font-semibold text-blue-700 mt-0.5">02.</span>
+              <span className="font-mono text-xs font-bold text-blue-700 mt-1">02.</span>
               <span>
-                Toca el menú <strong className="font-semibold text-slate-900">⋮</strong> y elige{' '}
-                <strong className="font-semibold text-slate-900">Instalar aplicación</strong>.
+                Toca el menú <strong className="font-bold text-slate-900">⋮</strong> y elige{' '}
+                <strong className="font-bold text-slate-900">Instalar aplicación</strong>.
               </span>
             </li>
           </ol>
@@ -595,9 +719,9 @@ function InstallGuideModal({ isIOS, onClose }: { isIOS: boolean; onClose: () => 
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[44px] rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center gap-2"
+          className="w-full min-h-[48px] rounded-2xl bg-blue-700 text-white text-base font-bold hover:bg-blue-800 transition-colors cursor-pointer flex items-center justify-center gap-2"
         >
-          <Smartphone className="w-4 h-4" />
+          <Smartphone className="w-5 h-5" />
           <span>Entendido</span>
         </button>
       </div>
