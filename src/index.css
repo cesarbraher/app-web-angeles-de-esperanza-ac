@@ -3,6 +3,7 @@
 @theme {
   --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-archivo: "Plus Jakarta Sans", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-aeac-red: #dc2626;
@@ -27,6 +28,10 @@
   h2,
   .font-display {
     font-family: var(--font-display);
+  }
+
+  .font-archivo {
+    font-family: var(--font-archivo);
   }
 
   .text-balance {
