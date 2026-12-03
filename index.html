@@ -54,6 +54,12 @@
     />
 
     <script>
+      window.__deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__deferredInstallPrompt = e;
+      });
+
       if (window.location.pathname.replace(/\/+$/, '') === '/archivo-tecnico-2007') {
         document.title = 'Archivo Técnico | Ángeles de Esperanza, A.C.';
         var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -65,12 +71,14 @@
           iconLink.setAttribute('type', 'image/svg+xml');
           iconLink.setAttribute('href', '/archivo-tecnico-icon.svg');
         }
-        window.addEventListener('DOMContentLoaded', function () {
+        var observer = new MutationObserver(function () {
           var manifestLink = document.querySelector('link[rel="manifest"]');
-          if (manifestLink) {
+          if (manifestLink && manifestLink.getAttribute('href') !== '/archivo-tecnico.webmanifest') {
             manifestLink.setAttribute('href', '/archivo-tecnico.webmanifest');
+            observer.disconnect();
           }
         });
+        observer.observe(document.head, { childList: true, subtree: true });
       }
     </script>
 
